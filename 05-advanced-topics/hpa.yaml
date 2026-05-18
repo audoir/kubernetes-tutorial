@@ -1,0 +1,19 @@
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: pod-info-hpa
+  namespace: advanced
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: pod-info-deployment
+  minReplicas: 2              # Never scale below 2 replicas
+  maxReplicas: 8              # Never scale above 8 replicas
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 30    # Scale up when average CPU exceeds 30%

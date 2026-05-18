@@ -1,0 +1,24 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: parallel-worker
+  namespace: advanced
+spec:
+  completions: 6       # Complete 6 tasks total
+  parallelism: 3       # Run 3 pods at a time
+  backoffLimit: 2
+  ttlSecondsAfterFinished: 120
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: worker
+          image: busybox:latest
+          command: ["sh", "-c", "echo 'Processing task'; sleep 5; echo 'Done'"]
+          resources:
+            requests:
+              memory: "16Mi"
+              cpu: "10m"
+            limits:
+              memory: "32Mi"
+              cpu: "50m"

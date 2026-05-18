@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: pod-info-service
+  namespace: development
+spec:
+  type: ClusterIP
+  selector:
+    app: pod-info
+  ports:
+    - port: 80
+      targetPort: 3000

@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: secure-app
+  namespace: advanced
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: secure-app
+  template:
+    metadata:
+      labels:
+        app: secure-app
+    spec:
+      securityContext:
+        runAsNonRoot: true              # Reject if image tries to run as root
+        runAsUser: 1000                 # Run as user ID 1000
+        runAsGroup: 3000                # Run as group ID 3000
+      containers:
+        - name: app
+          image: kimschles/pod-info-app:latest
+          ports:
+            - containerPort: 3000
+          securityContext:
+            allowPrivilegeEscalation: false   # Can't gain more privileges
+            readOnlyRootFilesystem: true       # Filesystem is read-only
+            capabilities:
+              drop:
+                - ALL                          # Drop all Linux capabilities
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "100m"
+            limits:
+              memory: "128Mi"
+              cpu: "250m"
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp                  # App needs to write to /tmp
+      volumes:
+        - name: tmp
+          emptyDir: {}
