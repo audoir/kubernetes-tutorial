@@ -76,6 +76,7 @@ Kubernetes is a powerful tool, but it's not always the right one. Here's how it 
 | [04 - Helm](./04-helm/README.md) | Use Helm to install, upgrade, and roll back applications on a k3d cluster with podinfo |
 | [05 - Advanced Topics](./05-advanced-topics/README.md) | Pod controllers (Deployment, DaemonSet, Job), stateful workloads, security contexts, Snyk scanning, Prometheus & Grafana monitoring, and Horizontal Pod Autoscaler |
 | [06 - Kubernetes in Production](./06-kubernetes-in-production/README.md) | How this tutorial compares to on-prem and managed cloud Kubernetes; deep dive on AWS EKS, Google GKE, and Azure AKS |
+| [07 - Deploy a Custom App](./07-deploy-a-custom-app/README.md) | Clone a real GitHub repo, write a Dockerfile, build and import a local image, then deploy and expose it with a Service and Ingress |
 
 ---
 

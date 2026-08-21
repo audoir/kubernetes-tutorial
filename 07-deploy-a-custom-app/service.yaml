@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: ts-python-api-service
+  namespace: development
+spec:
+  type: ClusterIP
+  selector:
+    app: ts-python-api
+  ports:
+    - port: 80
+      targetPort: 3004
